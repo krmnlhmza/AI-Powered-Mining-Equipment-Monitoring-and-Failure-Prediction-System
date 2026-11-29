@@ -1,3 +1,10 @@
+import os
+
+# Tek satırlık HistGBR/Isolation Forest çıkarımında OpenMP iş parçacığı
+# başlatma maliyeti hesaplamanın kendisinden büyük: 1 iş parçacığıyla okuma
+# başına tespit ~46 ms → ~7 ms. numpy/sklearn yüklenmeden önce ayarlanmalı.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
 import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
