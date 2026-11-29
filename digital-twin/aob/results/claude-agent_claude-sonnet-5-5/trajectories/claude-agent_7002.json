@@ -1,0 +1,120 @@
+{
+  "run_id": "claude-agent_7002",
+  "scenario_id": "7002",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "What was the highest drive-motor current recorded on haul truck TH551i_002 in the last 24 hours, and at what time (ISO 8601, UTC) did it occur? Return only a JSON object with exactly these keys: max_current_a, time. No other text.",
+  "answer": "{\"max_current_a\": 304.05, \"time\": \"2026-11-19T14:00:00Z\"}",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__get_sensor_data,mcp__mining__get_current_time,mcp__mining__get_asset_details,mcp__mining__list_assets",
+              "max_results": 5
+            },
+            "id": "toolu_01EHpsvs7AdR2VjFb48bh8Mk",
+            "output": {
+              "matches": [
+                "mcp__mining__get_sensor_data",
+                "mcp__mining__get_current_time",
+                "mcp__mining__get_asset_details",
+                "mcp__mining__list_assets"
+              ],
+              "query": "select:mcp__mining__get_sensor_data,mcp__mining__get_current_time,mcp__mining__get_asset_details,mcp__mining__list_assets",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3314.070583990542
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_current_time",
+            "input": {},
+            "id": "toolu_01QH7GueVtMKc9hk6EpNWDtX",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"current_time\": \"2026-11-20T06:00:00Z\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"dataset\": \"mining-frozen-v1\",\n  \"note\": \"Physics-based simulation of mining equipment, not field data.\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 1347.5628750165924
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_asset_details",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01BM2TKmXLj2ZgmtSUpW33z2",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"asset_type\": \"haul_truck\",\n  \"model\": \"Sandvik TH551i\",\n  \"description\": \"Underground articulated haul truck\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"operating_hours_now\": 965.4,\n  \"data_start\": \"2026-11-06T20:30:00Z\",\n  \"data_end\": \"2026-11-20T06:00:00Z\",\n  \"sensors\": [\n    {\n      \"name\": \"temperature\",\n      \"unit\": \"degC\",\n      \"normal_range\": [\n        75,\n        92\n      ]\n    },\n    {\n      \"name\": \"vibration\",\n      \"unit\": \"mm/s RMS\",\n      \"normal_range\": [\n        1.0,\n        5.0\n      ]\n    },\n    {\n      \"name\": \"pressure\",\n      \"unit\": \"bar\",\n      \"normal_range\": [\n        200,\n        250\n      ]\n    },\n    {\n      \"name\": \"current\",\n      \"unit\": \"A\",\n      \"normal_range\": [\n        180,\n        220\n      ]\n    },\n    {\n      \"name\": \"speed\",\n      \"unit\": \"km/h\",\n      \"normal_range\": [\n        2.0,\n        30.0\n      ]\n    },\n    {\n      \"name\": \"rpm\",\n      \"unit\": \"rpm\",\n      \"normal_range\": [\n        800,\n        2100\n      ]\n    },\n    {\n      \"name\": \"torque\",\n      \"unit\": \"Nm\",\n      \"normal_range\": [\n        400,\n        2600\n      ]\n    },\n    {\n      \"name\": \"fuel\",\n      \"unit\": \"L/h\",\n      \"normal_range\": [\n        10,\n        62\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 124.78625000221655
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_sensor_data",
+            "input": {
+              "asset_id": "TH551i_002",
+              "sensors": "[\"current\"]",
+              "start": "2026-11-19T06:00:00Z",
+              "end": "2026-11-20T06:00:00Z",
+              "max_points": 200
+            },
+            "id": "toolu_012mWsxphS3ZWPSb6pCg1VaT",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"window_start\": \"2026-11-19T06:00:00Z\",\n  \"window_end\": \"2026-11-20T06:00:00Z\",\n  \"readings_in_window\": 49,\n  \"units\": {\n    \"current\": \"A\"\n  },\n  \"statistics\": {\n    \"current\": {\n      \"min\": 257.3,\n      \"min_time\": \"2026-11-19T06:30:00Z\",\n      \"max\": 304.05,\n      \"max_time\": \"2026-11-19T14:00:00Z\",\n      \"mean\": 282.92,\n      \"last\": 284.74\n    }\n  },\n  \"readings\": [\n    {\n      \"timestamp\": \"2026-11-19T06:00:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 258.36\n    },\n    {\n      \"timestamp\": \"2026-11-19T06:30:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 257.3\n    },\n    {\n      \"timestamp\": \"2026-11-19T07:00:00Z\",\n      \"phase\": \"accelerating_loaded\",\n      \"current\": 285.8\n    },\n    {\n      \"timestamp\": \"2026-11-19T07:30:00Z\",\n      \"phase\": \"accelerating_loaded\",\n      \"current\": 288.87\n    },\n    {\n      \"timestamp\": \"2026-11-19T08:00:00Z\",\n      \"phase\": \"accelerating_loaded\",\n      \"current\": 290.32\n    },\n    {\n      \"timestamp\": \"2026-11-19T08:30:00Z\",\n      \"phase\": \"accelerating_loaded\",\n      \"current\": 289.84\n    },\n    {\n      \"timestamp\": \"2026-11-19T09:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 291.89\n    },\n    {\n      \"timestamp\": \"2026-11-19T09:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 292.4\n    },\n    {\n      \"timestamp\": \"2026-11-19T10:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 291.89\n    },\n    {\n      \"timestamp\": \"2026-11-19T10:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 294.81\n    },\n    {\n      \"timestamp\": \"2026-11-19T11:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 297.39\n    },\n    {\n      \"timestamp\": \"2026-11-19T11:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 297.51\n    },\n    {\n      \"timestamp\": \"2026-11-19T12:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 296.37\n    },\n    {\n      \"timestamp\": \"2026-11-19T12:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 296.64\n    },\n    {\n      \"timestamp\": \"2026-11-19T13:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 297.29\n    },\n    {\n      \"timestamp\": \"2026-11-19T13:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 300.86\n    },\n    {\n      \"timestamp\": \"2026-11-19T14:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 304.05\n    },\n    {\n      \"timestamp\": \"2026-11-19T14:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 299.78\n    },\n    {\n      \"timestamp\": \"2026-11-19T15:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 302.23\n    },\n    {\n      \"timestamp\": \"2026-11-19T15:30:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 302.64\n    },\n    {\n      \"timestamp\": \"2026-11-19T16:00:00Z\",\n      \"phase\": \"climbing_loaded\",\n      \"current\": 302.49\n    },\n    {\n      \"timestamp\": \"2026-11-19T16:30:00Z\",\n      \"phase\": \"arriving_dump\",\n      \"current\": 285.06\n    },\n    {\n      \"timestamp\": \"2026-11-19T17:00:00Z\",\n      \"phase\": \"arriving_dump\",\n      \"current\": 284.59\n    },\n    {\n      \"timestamp\": \"2026-11-19T17:30:00Z\",\n      \"phase\": \"arriving_dump\",\n      \"current\": 284.04\n    },\n    {\n      \"timestamp\": \"2026-11-19T18:00:00Z\",\n      \"phase\": \"dumping\",\n      \"current\": 291.66\n    },\n    {\n      \"timestamp\": \"2026-11-19T18:30:00Z\",\n      \"phase\": \"dumping\",\n      \"current\": 287.93\n    },\n    {\n      \"timestamp\": \"2026-11-19T19:00:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 272.45\n    },\n    {\n      \"timestamp\": \"2026-11-19T19:30:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 272.37\n    },\n    {\n      \"timestamp\": \"2026-11-19T20:00:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 268.92\n    },\n    {\n      \"timestamp\": \"2026-11-19T20:30:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 266.18\n    },\n    {\n      \"timestamp\": \"2026-11-19T21:00:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 267.43\n    },\n    {\n      \"timestamp\": \"2026-11-19T21:30:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 269.93\n    },\n    {\n      \"timestamp\": \"2026-11-19T22:00:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 271.13\n    },\n    {\n      \"timestamp\": \"2026-11-19T22:30:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 270.37\n    },\n    {\n      \"timestamp\": \"2026-11-19T23:00:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 270.19\n    },\n    {\n      \"timestamp\": \"2026-11-19T23:30:00Z\",\n      \"phase\": \"descending_empty\",\n      \"current\": 268.73\n    },\n    {\n      \"timestamp\": \"2026-11-20T00:00:00Z\",\n      \"phase\": \"accelerating_empty\",\n      \"current\": 287.7\n    },\n    {\n      \"timestamp\": \"2026-11-20T00:30:00Z\",\n      \"phase\": \"accelerating_empty\",\n      \"current\": 287.6\n    },\n    {\n      \"timestamp\": \"2026-11-20T01:00:00Z\",\n      \"phase\": \"idle_waiting\",\n      \"current\": 267.67\n    },\n    {\n      \"timestamp\": \"2026-11-20T01:30:00Z\",\n      \"phase\": \"idle_waiting\",\n      \"current\": 265.49\n    },\n    {\n      \"timestamp\": \"2026-11-20T02:00:00Z\",\n      \"phase\": \"idle_waiting\",\n      \"current\": 265.55\n    },\n    {\n      \"timestamp\": \"2026-11-20T02:30:00Z\",\n      \"phase\": \"idle_waiting\",\n      \"current\": 266.4\n    },\n    {\n      \"timestamp\": \"2026-11-20T03:00:00Z\",\n      \"phase\": \"idle_waiting\",\n      \"current\": 265.25\n    },\n    {\n      \"timestamp\": \"2026-11-20T03:30:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 273.52\n    },\n    {\n      \"timestamp\": \"2026-11-20T04:00:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 278.0\n    },\n    {\n      \"timestamp\": \"2026-11-20T04:30:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 282.43\n    },\n    {\n      \"timestamp\": \"2026-11-20T05:00:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 283.3\n    },\n    {\n      \"timestamp\": \"2026-11-20T05:30:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 285.96\n    },\n    {\n      \"timestamp\": \"2026-11-20T06:00:00Z\",\n      \"phase\": \"getting_loaded\",\n      \"current\": 284.74\n    }\n  ],\n  \"downsampled_every_n_readings\": 1\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 33,
+        "duration_ms": 1464.3941249814816
+      },
+      {
+        "index": 4,
+        "text": "{\"max_current_a\": 304.05, \"time\": \"2026-11-19T14:00:00Z\"}",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 35,
+        "duration_ms": 993.074833007995
+      }
+    ],
+    "started_at": "2026-11-29T09:53:40.656735+00:00"
+  }
+}

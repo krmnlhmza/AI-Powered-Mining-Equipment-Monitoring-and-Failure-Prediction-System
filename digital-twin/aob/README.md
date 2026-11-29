@@ -151,6 +151,34 @@ Notes:
   and add a `mining-mcp-server` entry point. It would also copy `data/served/`
   (set `MINING_DATA_DIR`) and the scenario folders.
 
+## First run (2026-11-29)
+
+| Agent | Model | Passed | Tool calls | Median time / scenario |
+|---|---|---|---|---|
+| AOB `claude-agent` | claude-sonnet-5-5 | **20/20** | 73 | 5.8 s |
+
+Per-scenario results, trajectories and the evaluator report are in
+`results/claude-agent_claude-sonnet-5-5/`. You can regenerate the table with
+`python -m aob.summarize_run <folder>`.
+
+Observations:
+- **Boundary scenarios.** The agent passed all five. It did not invent an RUL
+  for the unknown asset or the newly commissioned one, and it did not invent a
+  methane value; it noticed from the sensor list that gas is not measured.
+- **Decision 7013.** The agent checked the anomaly, the RUL trend, the open
+  work orders and the knowledge base before opening the urgent work order:
+  9 different tools in 10 calls.
+
+**Caveat: a ceiling effect.** A strong model saturates this first suite, so
+20/20 shows that the tools and scenarios work end to end. It does not
+separate one agent from another. The next steps are:
+- smaller models (for example Haiku) and other agent frameworks
+- harder scenarios: multi-asset reasoning, conflicting evidence, and questions
+  whose answer depends on the RUL error band
+
+The scoring pipeline itself was also checked. AOB's evaluator scored
+reference answers 20/20 and deliberately wrong answers 0/20.
+
 ## Limitations
 
 - **Simulated data.** All of it comes from the physics-based simulator, not

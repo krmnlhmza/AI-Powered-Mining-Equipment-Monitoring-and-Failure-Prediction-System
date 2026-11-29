@@ -1,0 +1,67 @@
+{
+  "run_id": "claude-agent_7001",
+  "scenario_id": "7001",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "How many machines does the mine's equipment monitoring system track, and how many of them are haul trucks? Return only a JSON object with exactly these keys: total_assets, haul_trucks. No other text.",
+  "answer": "{\"total_assets\": 7, \"haul_trucks\": 3}",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__list_assets",
+              "max_results": 1
+            },
+            "id": "toolu_01Qdoa9w2YnfhoU24XxxaXc9",
+            "output": {
+              "matches": [
+                "mcp__mining__list_assets"
+              ],
+              "query": "select:mcp__mining__list_assets",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3619.715000008
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__list_assets",
+            "input": {},
+            "id": "toolu_01UMoGq5ikmwkwgrDbA7tDnK",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"assets\": [\n    {\n      \"asset_id\": \"LH517i_001\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 712.6,\n      \"data_start\": \"2026-11-03T14:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_002\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 914.0,\n      \"data_start\": \"2026-11-12T04:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_003\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 305.1,\n      \"data_start\": \"2026-11-14T01:00:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_004\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 768.1,\n      \"data_start\": \"2026-11-20T01:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_001\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 644.0,\n      \"data_start\": \"2026-11-03T14:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_002\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 965.4,\n      \"data_start\": \"2026-11-06T20:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_003\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 567.4,\n      \"data_start\": \"2026-11-11T21:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    }\n  ],\n  \"count\": 7\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 848.4750000061467
+      },
+      {
+        "index": 2,
+        "text": "{\"total_assets\": 7, \"haul_trucks\": 3}",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 23,
+        "duration_ms": 781.5245829988271
+      }
+    ],
+    "started_at": "2026-11-29T09:53:33.239663+00:00"
+  }
+}
