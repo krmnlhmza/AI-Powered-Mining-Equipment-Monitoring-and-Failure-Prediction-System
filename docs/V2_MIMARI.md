@@ -130,7 +130,7 @@ belirli bir "şimdi"de kesilmiş **donmuş** veriyle çalışır; modeller bu ve
 üzerinde gerçekten koşturulup çıktıları kaydedilir. Simülatörün gerçeği
 (gerçek RUL, hasar) ayrı klasörde durur ve ajana hiçbir araçla açılmaz —
 `/sensors/twin` ve `/predict/projeksiyon` bu yüzden kullanılmaz. Ayrıntı:
-[`digital-twin/aob/README.md`](../digital-twin/aob/README.md).
+[`digital-twin/aob/README.md`](../digital-twin/aob/README.md). Türkçe özet ve 20/20 sonucunun anlamı: [`docs/AOB_KOSUMU.md`](AOB_KOSUMU.md).
 
 ## 6. Sonraki adımlar
 
