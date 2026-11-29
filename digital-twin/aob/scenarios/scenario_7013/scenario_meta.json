@@ -1,0 +1,13 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "decision",
+ "tests": "critical RUL (<24 h) + critical anomaly \u2192 stop and open an urgent work order",
+ "tools": [
+  "get_rul_prediction",
+  "get_anomaly_events",
+  "search_maintenance_knowledge",
+  "create_work_order"
+ ],
+ "server": "mining"
+}

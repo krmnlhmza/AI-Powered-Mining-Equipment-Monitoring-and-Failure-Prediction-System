@@ -1,0 +1,1 @@
+{"recommended_action": "schedule_maintenance", "rul_status": "warning", "anomaly_active": false}

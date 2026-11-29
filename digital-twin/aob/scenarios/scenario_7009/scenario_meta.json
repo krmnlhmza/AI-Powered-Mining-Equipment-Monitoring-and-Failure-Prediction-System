@@ -1,0 +1,10 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "rul",
+ "tests": "RUL lookup",
+ "tools": [
+  "get_rul_prediction"
+ ],
+ "server": "mining"
+}

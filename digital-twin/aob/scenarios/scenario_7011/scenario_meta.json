@@ -1,0 +1,11 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "rul",
+ "tests": "model uncertainty: the top-2 components share a temperature-only signature",
+ "tools": [
+  "get_rul_prediction",
+  "search_maintenance_knowledge"
+ ],
+ "server": "mining"
+}

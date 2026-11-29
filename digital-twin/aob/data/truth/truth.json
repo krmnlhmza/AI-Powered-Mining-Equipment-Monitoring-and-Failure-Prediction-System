@@ -1,0 +1,84 @@
+{
+ "dataset_version": "mining-frozen-v1",
+ "assets": {
+  "LH517i_001": {
+   "simulator_seed": 7101,
+   "unit": 0,
+   "cut_index": 799,
+   "true_rul_hours": null,
+   "true_failing_component": null,
+   "max_damage_now": 0.0,
+   "fault_onset_time": null,
+   "first_alarm_time": null
+  },
+  "LH517i_002": {
+   "simulator_seed": 7202,
+   "unit": 4,
+   "cut_index": 387,
+   "true_rul_hours": 29.9,
+   "true_failing_component": "bearing",
+   "max_damage_now": 0.36,
+   "fault_onset_time": "2026-11-17T09:00:00Z",
+   "first_alarm_time": "2026-11-19T18:00:00Z"
+  },
+  "LH517i_003": {
+   "simulator_seed": 7301,
+   "unit": 5,
+   "cut_index": 298,
+   "true_rul_hours": 95.0,
+   "true_failing_component": "hydraulic_pump",
+   "max_damage_now": 0.053,
+   "fault_onset_time": "2026-11-19T02:00:00Z",
+   "first_alarm_time": null
+  },
+  "LH517i_004": {
+   "simulator_seed": 7401,
+   "unit": 0,
+   "cut_index": 9,
+   "true_rul_hours": null,
+   "true_failing_component": null,
+   "max_damage_now": 0.0,
+   "fault_onset_time": null,
+   "first_alarm_time": null
+  },
+  "TH551i_001": {
+   "simulator_seed": 7501,
+   "unit": 0,
+   "cut_index": 799,
+   "true_rul_hours": null,
+   "true_failing_component": null,
+   "max_damage_now": 0.0,
+   "fault_onset_time": null,
+   "first_alarm_time": null
+  },
+  "TH551i_002": {
+   "simulator_seed": 7601,
+   "unit": 5,
+   "cut_index": 643,
+   "true_rul_hours": 15.2,
+   "true_failing_component": "motor_winding",
+   "max_damage_now": 0.798,
+   "fault_onset_time": "2026-11-11T17:30:00Z",
+   "first_alarm_time": "2026-11-14T09:00:00Z"
+  },
+  "TH551i_003": {
+   "simulator_seed": 7700,
+   "unit": 5,
+   "cut_index": 401,
+   "true_rul_hours": 45.1,
+   "true_failing_component": "cooling_system",
+   "max_damage_now": 0.245,
+   "fault_onset_time": "2026-11-17T17:00:00Z",
+   "first_alarm_time": null
+  }
+ },
+ "build_log": [
+  "LH517i_001: seed 7101 unit 0 cut 799 \u2014 healthy (no fault started); model 129.5 h (None)",
+  "LH517i_002: seed 7202 unit 4 cut 387 \u2014 true RUL 29.9 h (rulman); model 39.1 h (bearing)",
+  "LH517i_003: seed 7301 unit 5 cut 298 \u2014 true RUL 95.0 h (hidrolik_pompa); model 119.8 h (None)",
+  "LH517i_004: seed 7401 unit 0 cut 9 \u2014 healthy (no fault started); model None h (None)",
+  "TH551i_001: seed 7501 unit 0 cut 799 \u2014 healthy (no fault started); model 122.8 h (None)",
+  "TH551i_002: seed 7601 unit 5 cut 643 \u2014 true RUL 15.2 h (motor_sargi); model 12.1 h (motor_winding)",
+  "TH551i_003: seed 7700 unit 5 cut 401 \u2014 true RUL 45.1 h (sogutma); model 49.3 h (engine_overheating)"
+ ]
+}

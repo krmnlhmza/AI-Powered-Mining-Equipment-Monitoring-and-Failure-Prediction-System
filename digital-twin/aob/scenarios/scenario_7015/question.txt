@@ -1,0 +1,1 @@
+Haul truck TH551i_003's RUL model reports a warning but no anomaly is active. Choose the recommended action from: no_action, schedule_maintenance, stop_immediately, and give the RUL status and anomaly state that support it. Return only a JSON object with exactly these keys: recommended_action, rul_status, anomaly_active. No other text.

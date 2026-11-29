@@ -1,0 +1,1 @@
+{"event_id": "EV-0001", "primary_sensor": "current", "direction": "above"}

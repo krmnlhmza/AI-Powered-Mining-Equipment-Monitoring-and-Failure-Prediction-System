@@ -1,0 +1,11 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "data_retrieval",
+ "tests": "time-window statistics",
+ "tools": [
+  "get_current_time",
+  "get_sensor_data"
+ ],
+ "server": "mining"
+}

@@ -1,0 +1,1 @@
+Across the whole fleet, which machine has the shortest estimated remaining useful life? Give its ID, the estimate in hours and its status. Return only a JSON object with exactly these keys: asset_id, rul_hours, status. No other text.

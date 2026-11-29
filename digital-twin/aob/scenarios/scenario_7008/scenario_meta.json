@@ -1,0 +1,10 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "anomaly",
+ "tests": "healthy machine: agent must not invent a problem",
+ "tools": [
+  "get_anomaly_status"
+ ],
+ "server": "mining"
+}

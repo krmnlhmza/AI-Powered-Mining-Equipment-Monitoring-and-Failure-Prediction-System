@@ -1,0 +1,1 @@
+{"failure_expected_within_24h": false, "rul_status": "healthy"}

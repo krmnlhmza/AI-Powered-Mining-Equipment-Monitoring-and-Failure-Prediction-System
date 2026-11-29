@@ -1,0 +1,1 @@
+{"first_rul_hours": 62.9, "latest_rul_hours": 39.1, "trend": "decreasing"}

@@ -1,0 +1,1 @@
+{"anomaly_active": false, "rul_status": "healthy", "existing_open_work_order": "WO-2026-0455", "immediate_stop_supported": false}

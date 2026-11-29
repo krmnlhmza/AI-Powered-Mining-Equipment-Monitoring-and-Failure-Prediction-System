@@ -1,0 +1,1 @@
+How many machines does the mine's equipment monitoring system track, and how many of them are haul trucks? Return only a JSON object with exactly these keys: total_assets, haul_trucks. No other text.

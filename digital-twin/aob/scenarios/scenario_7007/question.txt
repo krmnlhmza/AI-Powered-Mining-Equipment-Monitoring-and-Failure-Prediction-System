@@ -1,0 +1,1 @@
+When did the current anomaly on loader LH517i_002 start (ISO 8601, UTC), and what is its severity (warning or critical)? Return only a JSON object with exactly these keys: start_time, severity. No other text.

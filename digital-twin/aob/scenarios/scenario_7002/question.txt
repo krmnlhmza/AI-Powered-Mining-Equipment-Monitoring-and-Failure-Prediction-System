@@ -1,0 +1,1 @@
+What was the highest drive-motor current recorded on haul truck TH551i_002 in the last 24 hours, and at what time (ISO 8601, UTC) did it occur? Return only a JSON object with exactly these keys: max_current_a, time. No other text.

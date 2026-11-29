@@ -1,0 +1,1 @@
+Which machines have an active (ongoing) anomaly right now? List the asset IDs sorted alphabetically. Return only a JSON object with exactly these keys: assets_with_active_anomaly. No other text.

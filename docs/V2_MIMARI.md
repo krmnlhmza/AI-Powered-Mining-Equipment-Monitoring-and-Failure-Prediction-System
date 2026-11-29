@@ -107,7 +107,9 @@ cd digital-twin
 Test kümesi (`tests/`): simülatörün fiziksel tutarlılığı, sağlıklı makinede
 yanlış alarm olmaması, başlatılan arızanın yakalanması, 3 ardışık teyit ve
 olay başına tek alarm kuralı, veri hattının yan etkileri (DB, Redis, SSE,
-n8n, Qdrant, e-posta — sahte servislerle) ve API doğrulamaları.
+n8n, Qdrant, e-posta — sahte servislerle), API doğrulamaları ve AssetOpsBench
+paketi (sızıntı yok, senaryo cevapları veriyle tutarlı). GitHub Actions her
+push/PR'da testleri koşar (`.github/workflows/tests.yml`).
 
 ## 5.1 Veri hattı ve canlı akış
 
@@ -118,9 +120,21 @@ Böylece iki giriş yolu arasında davranış farkı oluşamaz. Her okuma
 anomali olayı `alarm` olarak panele anında iletilir. Panel akış koparsa
 `/sensors/latest` polling'ine kendiliğinden döner.
 
+## 5.2 AssetOpsBench (LLM ajan değerlendirmesi)
+
+`digital-twin/aob/` sistemi IBM'in AssetOpsBench'ine bağlar: 11 araçlı bir
+MCP sunucusu (sensör geçmişi, anomali, RUL, bakım bilgi tabanı, iş emri) ve
+20 maden senaryosu (veri getirme, anomali açıklama, RUL, karar, sınır
+davranışı). Canlı simülatör tohumsuz olduğu için senaryolar sabit tohumlu,
+belirli bir "şimdi"de kesilmiş **donmuş** veriyle çalışır; modeller bu veri
+üzerinde gerçekten koşturulup çıktıları kaydedilir. Simülatörün gerçeği
+(gerçek RUL, hasar) ayrı klasörde durur ve ajana hiçbir araçla açılmaz —
+`/sensors/twin` ve `/predict/projeksiyon` bu yüzden kullanılmaz. Ayrıntı:
+[`digital-twin/aob/README.md`](../digital-twin/aob/README.md).
+
 ## 6. Sonraki adımlar
 
 - Gerçek/açık veriyle dış doğrulama: NASA C-MAPSS (RUL), NASA/IMS veya CWRU
   rulman veri setleri (titreşim) — simülatör bulgularının taşınabilirliğini sınar.
 - RUL için belirsizlik aralığı (ör. MC dropout veya kantil kaybı).
-- AssetOpsBench'e maden senaryosu olarak katkı (endüstriyel ajan değerlendirmesi).
+- AssetOpsBench koşumu (birkaç LLM ajanı) ve senaryoların AOB'ye PR olarak katkısı.

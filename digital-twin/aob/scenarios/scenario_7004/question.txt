@@ -1,0 +1,1 @@
+How many operating hours does haul truck TH551i_001 have on its hour meter right now? Return only a JSON object with exactly these keys: operating_hours. No other text.

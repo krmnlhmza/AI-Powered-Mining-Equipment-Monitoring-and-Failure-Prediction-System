@@ -1,0 +1,1 @@
+Is loader LH517i_001 currently showing an anomaly, and what is its latest anomaly score? Return only a JSON object with exactly these keys: anomaly_active, anomaly_score. No other text.

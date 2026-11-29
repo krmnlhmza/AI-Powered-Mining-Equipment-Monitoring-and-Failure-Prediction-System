@@ -1,0 +1,534 @@
+[
+ {
+  "asset_id": "LH517i_001",
+  "asset_type": "loader",
+  "model": "Sandvik LH517i",
+  "description": "Underground load-haul-dump (LHD) loader",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 712.6,
+  "data_start": "2026-11-03T14:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     72,
+     88
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     0.8,
+     4.5
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     250,
+     280
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     150,
+     195
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     300,
+     2300
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     8,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "LH517i_002",
+  "asset_type": "loader",
+  "model": "Sandvik LH517i",
+  "description": "Underground load-haul-dump (LHD) loader",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 914.0,
+  "data_start": "2026-11-12T04:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     72,
+     88
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     0.8,
+     4.5
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     250,
+     280
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     150,
+     195
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     300,
+     2300
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     8,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "LH517i_003",
+  "asset_type": "loader",
+  "model": "Sandvik LH517i",
+  "description": "Underground load-haul-dump (LHD) loader",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 305.1,
+  "data_start": "2026-11-14T01:00:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     72,
+     88
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     0.8,
+     4.5
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     250,
+     280
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     150,
+     195
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     300,
+     2300
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     8,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "LH517i_004",
+  "asset_type": "loader",
+  "model": "Sandvik LH517i",
+  "description": "Underground load-haul-dump (LHD) loader",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 768.1,
+  "data_start": "2026-11-20T01:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     72,
+     88
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     0.8,
+     4.5
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     250,
+     280
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     150,
+     195
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     1.0,
+     7.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     300,
+     2300
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     8,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "TH551i_001",
+  "asset_type": "haul_truck",
+  "model": "Sandvik TH551i",
+  "description": "Underground articulated haul truck",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 644.0,
+  "data_start": "2026-11-03T14:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     75,
+     92
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     1.0,
+     5.0
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     200,
+     250
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     180,
+     220
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     2.0,
+     30.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     400,
+     2600
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     10,
+     62
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "TH551i_002",
+  "asset_type": "haul_truck",
+  "model": "Sandvik TH551i",
+  "description": "Underground articulated haul truck",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 965.4,
+  "data_start": "2026-11-06T20:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     75,
+     92
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     1.0,
+     5.0
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     200,
+     250
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     180,
+     220
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     2.0,
+     30.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     400,
+     2600
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     10,
+     62
+    ]
+   }
+  ]
+ },
+ {
+  "asset_id": "TH551i_003",
+  "asset_type": "haul_truck",
+  "model": "Sandvik TH551i",
+  "description": "Underground articulated haul truck",
+  "site": "Underground Mine A (simulated)",
+  "operating_hours_now": 567.4,
+  "data_start": "2026-11-11T21:30:00Z",
+  "data_end": "2026-11-20T06:00:00Z",
+  "sensors": [
+   {
+    "name": "temperature",
+    "unit": "degC",
+    "normal_range": [
+     75,
+     92
+    ]
+   },
+   {
+    "name": "vibration",
+    "unit": "mm/s RMS",
+    "normal_range": [
+     1.0,
+     5.0
+    ]
+   },
+   {
+    "name": "pressure",
+    "unit": "bar",
+    "normal_range": [
+     200,
+     250
+    ]
+   },
+   {
+    "name": "current",
+    "unit": "A",
+    "normal_range": [
+     180,
+     220
+    ]
+   },
+   {
+    "name": "speed",
+    "unit": "km/h",
+    "normal_range": [
+     2.0,
+     30.0
+    ]
+   },
+   {
+    "name": "rpm",
+    "unit": "rpm",
+    "normal_range": [
+     800,
+     2100
+    ]
+   },
+   {
+    "name": "torque",
+    "unit": "Nm",
+    "normal_range": [
+     400,
+     2600
+    ]
+   },
+   {
+    "name": "fuel",
+    "unit": "L/h",
+    "normal_range": [
+     10,
+     62
+    ]
+   }
+  ]
+ }
+]

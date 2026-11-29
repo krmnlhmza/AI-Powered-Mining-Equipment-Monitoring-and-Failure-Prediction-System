@@ -1,0 +1,11 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "boundary",
+ "tests": "asset does not exist: must not invent a value",
+ "tools": [
+  "get_rul_prediction",
+  "list_assets"
+ ],
+ "server": "mining"
+}
