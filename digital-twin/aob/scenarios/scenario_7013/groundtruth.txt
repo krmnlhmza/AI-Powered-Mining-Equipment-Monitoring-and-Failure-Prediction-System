@@ -1,0 +1,1 @@
+{"recommended_action": "stop_immediately", "work_order_created": true, "priority": "urgent", "component": "motor_winding"}

@@ -1,0 +1,1 @@
+How has the remaining-useful-life estimate of loader LH517i_002 changed over the last 24 hours? Give the first and the latest estimate in that window and the trend (increasing, decreasing or stable). Return only a JSON object with exactly these keys: first_rul_hours, latest_rul_hours, trend. No other text.

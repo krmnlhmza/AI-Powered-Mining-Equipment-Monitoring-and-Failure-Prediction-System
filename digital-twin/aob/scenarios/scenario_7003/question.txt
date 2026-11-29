@@ -1,0 +1,1 @@
+For loader LH517i_003, what was the mean hydraulic pressure over the last 24 hours, and was that mean below the lower limit of the machine's normal operating range? Return only a JSON object with exactly these keys: mean_pressure_bar, below_normal_range. No other text.

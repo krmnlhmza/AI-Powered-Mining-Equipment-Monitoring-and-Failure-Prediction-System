@@ -1,0 +1,1 @@
+{"anomaly_active": false, "anomaly_score": 0.2049}

@@ -1,0 +1,1 @@
+Haul truck TH551i_002 is in alarm. Which anomaly event is it, which sensor deviates most from the expected healthy behaviour, and is that sensor reading above or below expected? Return only a JSON object with exactly these keys: event_id, primary_sensor, direction. No other text.

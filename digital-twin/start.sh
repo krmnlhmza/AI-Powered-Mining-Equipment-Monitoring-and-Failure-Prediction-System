@@ -17,4 +17,7 @@ if [ ! -f ".venv/bin/python" ]; then
     .venv/bin/python -m pip install -q -r requirements.txt
 fi
 
+# Tek satırlık model çıkarımında OpenMP ek yükünü önler (~7x hızlı tespit)
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+
 exec .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port "${PORT:-8000}"

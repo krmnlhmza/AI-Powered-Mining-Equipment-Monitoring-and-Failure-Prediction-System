@@ -17,3 +17,6 @@ __pycache__/
 
 # ── Yerel ayarlar ──
 .claude/settings.local.json
+
+# ── AssetOpsBench koşum çıktıları (yerel) ──
+digital-twin/aob/runs/

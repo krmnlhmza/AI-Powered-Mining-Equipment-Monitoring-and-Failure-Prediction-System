@@ -21,7 +21,6 @@ pandas==2.2.3
 
 # ML - LSTM (PyTorch - Apple Silicon M serisi için tercih edilir)
 torch==2.5.1
-torchvision==0.20.1
 
 # Embedding (OpenAI alternatifi - yerel/ücretsiz)
 sentence-transformers==3.3.1

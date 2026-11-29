@@ -1,0 +1,11 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "anomaly",
+ "tests": "fleet-wide filter",
+ "tools": [
+  "list_assets",
+  "get_anomaly_events"
+ ],
+ "server": "mining"
+}

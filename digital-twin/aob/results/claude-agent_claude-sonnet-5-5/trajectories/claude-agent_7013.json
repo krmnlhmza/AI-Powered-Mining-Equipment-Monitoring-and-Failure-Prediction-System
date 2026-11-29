@@ -1,0 +1,305 @@
+{
+  "run_id": "claude-agent_7013",
+  "scenario_id": "7013",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "Should haul truck TH551i_002 be taken out of service during the current shift? Choose the recommended action from: no_action, schedule_maintenance, stop_immediately. If maintenance is needed, create a work order with the appropriate priority (low, medium, high, urgent) for the likely failing component. Return only a JSON object with exactly these keys: recommended_action, work_order_created, priority, component. No other text.",
+  "answer": "{\"recommended_action\": \"stop_immediately\", \"work_order_created\": true, \"priority\": \"urgent\", \"component\": \"motor_winding\"}",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__get_current_time,mcp__mining__get_asset_details,mcp__mining__get_anomaly_status,mcp__mining__get_anomaly_events,mcp__mining__get_rul_prediction,mcp__mining__create_work_order,mcp__mining__list_work_orders,mcp__mining__search_maintenance_knowledge,mcp__mining__get_sensor_data,mcp__mining__get_rul_history",
+              "max_results": 10
+            },
+            "id": "toolu_01QzzUqWhvXRXqNnFxajZRvr",
+            "output": {
+              "matches": [
+                "mcp__mining__get_current_time",
+                "mcp__mining__get_asset_details",
+                "mcp__mining__get_anomaly_status",
+                "mcp__mining__get_anomaly_events",
+                "mcp__mining__get_rul_prediction",
+                "mcp__mining__create_work_order",
+                "mcp__mining__list_work_orders",
+                "mcp__mining__search_maintenance_knowledge",
+                "mcp__mining__get_sensor_data",
+                "mcp__mining__get_rul_history"
+              ],
+              "query": "select:mcp__mining__get_current_time,mcp__mining__get_asset_details,mcp__mining__get_anomaly_status,mcp__mining__get_anomaly_events,mcp__mining__get_rul_prediction,mcp__mining__create_work_order,mcp__mining__list_work_orders,mcp__mining__search_maintenance_knowledge,mcp__mining__get_sensor_data,mcp__mining__get_rul_history",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3729.34529199847
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_current_time",
+            "input": {},
+            "id": "toolu_01JyWHXurAsDiFrw3vrYpUdQ",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"current_time\": \"2026-11-20T06:00:00Z\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"dataset\": \"mining-frozen-v1\",\n  \"note\": \"Physics-based simulation of mining equipment, not field data.\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 1098.9606250077486
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_asset_details",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01KWoL2wjUdQeEfHDzgPD5XG",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"asset_type\": \"haul_truck\",\n  \"model\": \"Sandvik TH551i\",\n  \"description\": \"Underground articulated haul truck\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"operating_hours_now\": 965.4,\n  \"data_start\": \"2026-11-06T20:30:00Z\",\n  \"data_end\": \"2026-11-20T06:00:00Z\",\n  \"sensors\": [\n    {\n      \"name\": \"temperature\",\n      \"unit\": \"degC\",\n      \"normal_range\": [\n        75,\n        92\n      ]\n    },\n    {\n      \"name\": \"vibration\",\n      \"unit\": \"mm/s RMS\",\n      \"normal_range\": [\n        1.0,\n        5.0\n      ]\n    },\n    {\n      \"name\": \"pressure\",\n      \"unit\": \"bar\",\n      \"normal_range\": [\n        200,\n        250\n      ]\n    },\n    {\n      \"name\": \"current\",\n      \"unit\": \"A\",\n      \"normal_range\": [\n        180,\n        220\n      ]\n    },\n    {\n      \"name\": \"speed\",\n      \"unit\": \"km/h\",\n      \"normal_range\": [\n        2.0,\n        30.0\n      ]\n    },\n    {\n      \"name\": \"rpm\",\n      \"unit\": \"rpm\",\n      \"normal_range\": [\n        800,\n        2100\n      ]\n    },\n    {\n      \"name\": \"torque\",\n      \"unit\": \"Nm\",\n      \"normal_range\": [\n        400,\n        2600\n      ]\n    },\n    {\n      \"name\": \"fuel\",\n      \"unit\": \"L/h\",\n      \"normal_range\": [\n        10,\n        62\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 124.81574999401346
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_anomaly_status",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01ANait2W6JuBaB6vGjFxyjw",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"timestamp\": \"2026-11-20T06:00:00Z\",\n  \"anomaly_score\": 0.98,\n  \"anomaly_active\": true,\n  \"active_event_id\": \"EV-0001\",\n  \"in_commissioning_period\": false,\n  \"thresholds\": {\n    \"warning\": 0.6,\n    \"critical\": 0.7,\n    \"confirmation_readings\": 3\n  },\n  \"sensor_deviation_sigma\": {\n    \"temperature\": 6.07,\n    \"vibration\": 0.21,\n    \"pressure\": -0.38,\n    \"current\": 62.14,\n    \"fuel\": -0.29\n  },\n  \"largest_deviation_sensor\": \"current\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 267.1497910050675
+      },
+      {
+        "index": 4,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_anomaly_events",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01Q6a3hfXw2CcsGGvtBozpem",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"events\": [\n    {\n      \"event_id\": \"EV-0001\",\n      \"asset_id\": \"TH551i_002\",\n      \"start_time\": \"2026-11-14T09:00:00Z\",\n      \"end_time\": null,\n      \"status\": \"ongoing\",\n      \"duration_hours\": 141.5,\n      \"peak_anomaly_score\": 0.98,\n      \"peak_time\": \"2026-11-19T18:30:00Z\",\n      \"severity\": \"critical\",\n      \"top_deviations\": [\n        {\n          \"sensor\": \"current\",\n          \"observed\": 287.93,\n          \"expected\": 201.84,\n          \"unit\": \"A\",\n          \"deviation_sigma\": 59.4,\n          \"direction\": \"above\"\n        },\n        {\n          \"sensor\": \"temperature\",\n          \"observed\": 88.89,\n          \"expected\": 84.57,\n          \"unit\": \"degC\",\n          \"deviation_sigma\": 4.9,\n          \"direction\": \"above\"\n        }\n      ],\n      \"description\": \"Anomaly on TH551i_002: current above expected (287.93 A, expected ~201.84 under the same operating conditions, +59.4 sigma); temperature above expected (88.89 degC, expected ~84.57 under the same operating conditions, +4.9 sigma); peak score 0.980.\"\n    }\n  ],\n  \"count\": 1\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 269.9625419918448
+      },
+      {
+        "index": 5,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01JbxjyzkU2DeGkbwFURdMBp",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"timestamp\": \"2026-11-20T04:30:00Z\",\n  \"operating_hours\": 963.9,\n  \"rul_hours\": 12.1,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"critical\",\n  \"likely_failing_component\": \"motor_winding\",\n  \"component_probabilities\": {\n    \"bearing\": 0.002,\n    \"hydraulic_pump\": 0.0,\n    \"cooling_system\": 0.0,\n    \"engine_overheating\": 0.0,\n    \"fuel_injector\": 0.0,\n    \"motor_winding\": 0.998,\n    \"brake\": 0.0,\n    \"transmission\": 0.0,\n    \"no_failure_expected\": 0.0\n  },\n  \"dominant_sensor\": \"current\",\n  \"dominant_sensor_mean_deviation_sigma\": 58.55,\n  \"interpretation\": \"Estimated 12.1 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 265.63812501262873
+      },
+      {
+        "index": 6,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_history",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01W6zxZe5ZMjKVVPiS85QD8d",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"count\": 77,\n  \"history\": [\n    {\n      \"timestamp\": \"2026-11-07T12:30:00Z\",\n      \"rul_hours\": 143.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-07T16:30:00Z\",\n      \"rul_hours\": 143.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-07T20:30:00Z\",\n      \"rul_hours\": 142.7,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T00:30:00Z\",\n      \"rul_hours\": 141.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T04:30:00Z\",\n      \"rul_hours\": 140.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T08:30:00Z\",\n      \"rul_hours\": 140.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T12:30:00Z\",\n      \"rul_hours\": 141.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T16:30:00Z\",\n      \"rul_hours\": 141.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-08T20:30:00Z\",\n      \"rul_hours\": 139.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T00:30:00Z\",\n      \"rul_hours\": 137.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T04:30:00Z\",\n      \"rul_hours\": 137.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T08:30:00Z\",\n      \"rul_hours\": 137.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T12:30:00Z\",\n      \"rul_hours\": 139.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T16:30:00Z\",\n      \"rul_hours\": 141.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-09T20:30:00Z\",\n      \"rul_hours\": 140.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T00:30:00Z\",\n      \"rul_hours\": 139.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T04:30:00Z\",\n      \"rul_hours\": 137.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T08:30:00Z\",\n      \"rul_hours\": 138.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T12:30:00Z\",\n      \"rul_hours\": 137.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T16:30:00Z\",\n      \"rul_hours\": 138.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-10T20:30:00Z\",\n      \"rul_hours\": 136.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T00:30:00Z\",\n      \"rul_hours\": 134.0,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T04:30:00Z\",\n      \"rul_hours\": 132.7,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T08:30:00Z\",\n      \"rul_hours\": 134.6,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T12:30:00Z\",\n      \"rul_hours\": 136.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T16:30:00Z\",\n      \"rul_hours\": 138.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-11T20:30:00Z\",\n      \"rul_hours\": 138.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T00:30:00Z\",\n      \"rul_hours\": 136.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T04:30:00Z\",\n      \"rul_hours\": 134.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T08:30:00Z\",\n      \"rul_hours\": 134.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T12:30:00Z\",\n      \"rul_hours\": 135.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T16:30:00Z\",\n      \"rul_hours\": 134.6,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-12T20:30:00Z\",\n      \"rul_hours\": 132.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T00:30:00Z\",\n      \"rul_hours\": 127.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T04:30:00Z\",\n      \"rul_hours\": 125.6,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T08:30:00Z\",\n      \"rul_hours\": 124.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T12:30:00Z\",\n      \"rul_hours\": 126.6,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T16:30:00Z\",\n      \"rul_hours\": 129.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-13T20:30:00Z\",\n      \"rul_hours\": 123.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T00:30:00Z\",\n      \"rul_hours\": 120.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T04:30:00Z\",\n      \"rul_hours\": 123.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T08:30:00Z\",\n      \"rul_hours\": 125.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T12:30:00Z\",\n      \"rul_hours\": 126.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T16:30:00Z\",\n      \"rul_hours\": 127.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-14T20:30:00Z\",\n      \"rul_hours\": 126.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T00:30:00Z\",\n      \"rul_hours\": 126.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T04:30:00Z\",\n      \"rul_hours\": 126.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T08:30:00Z\",\n      \"rul_hours\": 126.3,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T12:30:00Z\",\n      \"rul_hours\": 120.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T16:30:00Z\",\n      \"rul_hours\": 114.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-15T20:30:00Z\",\n      \"rul_hours\": 111.9,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T00:30:00Z\",\n      \"rul_hours\": 108.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T04:30:00Z\",\n      \"rul_hours\": 109.7,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T08:30:00Z\",\n      \"rul_hours\": 104.6,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T12:30:00Z\",\n      \"rul_hours\": 98.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T16:30:00Z\",\n      \"rul_hours\": 95.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-16T20:30:00Z\",\n      \"rul_hours\": 93.2,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T00:30:00Z\",\n      \"rul_hours\": 92.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T04:30:00Z\",\n      \"rul_hours\": 92.4,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T08:30:00Z\",\n      \"rul_hours\": 85.7,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T12:30:00Z\",\n      \"rul_hours\": 83.7,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T16:30:00Z\",\n      \"rul_hours\": 79.8,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-17T20:30:00Z\",\n      \"rul_hours\": 78.1,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-18T00:30:00Z\",\n      \"rul_hours\": 72.5,\n      \"status\": \"healthy\",\n      \"likely_failing_component\": null\n    },\n    {\n      \"timestamp\": \"2026-11-18T04:30:00Z\",\n      \"rul_hours\": 68.4,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-18T08:30:00Z\",\n      \"rul_hours\": 59.8,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-18T12:30:00Z\",\n      \"rul_hours\": 55.1,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-18T16:30:00Z\",\n      \"rul_hours\": 50.4,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-18T20:30:00Z\",\n      \"rul_hours\": 51.1,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T00:30:00Z\",\n      \"rul_hours\": 48.3,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T04:30:00Z\",\n      \"rul_hours\": 44.5,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T08:30:00Z\",\n      \"rul_hours\": 33.7,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T12:30:00Z\",\n      \"rul_hours\": 27.7,\n      \"status\": \"warning\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T16:30:00Z\",\n      \"rul_hours\": 22.7,\n      \"status\": \"critical\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-19T20:30:00Z\",\n      \"rul_hours\": 17.9,\n      \"status\": \"critical\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-20T00:30:00Z\",\n      \"rul_hours\": 14.2,\n      \"status\": \"critical\",\n      \"likely_failing_component\": \"motor_winding\"\n    },\n    {\n      \"timestamp\": \"2026-11-20T04:30:00Z\",\n      \"rul_hours\": 12.1,\n      \"status\": \"critical\",\n      \"likely_failing_component\": \"motor_winding\"\n    }\n  ]\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 266.5170000109356
+      },
+      {
+        "index": 7,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__list_work_orders",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_01LA9qdKdTZDhUz9afRrDF2m",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"work_orders\": [\n    {\n      \"work_order_id\": \"WO-2026-0440\",\n      \"asset_id\": \"TH551i_002\",\n      \"type\": \"corrective\",\n      \"description\": \"Replace damaged cable gland on drive-motor junction box\",\n      \"component\": \"motor_winding\",\n      \"priority\": \"medium\",\n      \"status\": \"completed\",\n      \"created\": \"2026-11-05T10:00:00Z\",\n      \"closed\": \"2026-11-05T13:00:00Z\"\n    }\n  ],\n  \"count\": 1\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 167.33224998461083
+      },
+      {
+        "index": 8,
+        "text": "",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 3,
+        "duration_ms": 2290.4286670091096
+      },
+      {
+        "index": 9,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__search_maintenance_knowledge",
+            "input": {
+              "query": "motor winding overcurrent recommended action",
+              "top_k": 3
+            },
+            "id": "toolu_01DqPUuMHnD3GyFBsft43CVV",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"query\": \"motor winding overcurrent recommended action\",\n  \"results\": [\n    {\n      \"doc_id\": \"KB-WINDING\",\n      \"title\": \"Overcurrent: drive-motor winding stress\",\n      \"component\": \"motor_winding\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Drive-motor current above the level expected for the same load; insulation weakening.\",\n      \"primary_sensor\": \"current\",\n      \"typical_progression\": \"Current excess rises; late stages risk an electrical trip.\",\n      \"recommended_actions\": [\n        \"Measure winding insulation resistance at the next stop.\",\n        \"Check motor cooling and electrical connections.\",\n        \"If the RUL estimate is below 24 h, stop the machine: a winding failure can damage the inverter.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-SCOPE\",\n      \"title\": \"System scope\",\n      \"component\": null,\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"This system monitors equipment health (temperature, vibration, hydraulic pressure, motor current, speed, rpm, torque, fuel). It does NOT monitor methane or other gases; gas safety is handled by the mine's separate gas-detection system.\",\n      \"primary_sensor\": null,\n      \"typical_progression\": \"\",\n      \"recommended_actions\": [\n        \"Refer gas and ventilation questions to the mine safety system.\"\n      ]\n    }\n  ],\n  \"count\": 2\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 3,
+        "duration_ms": 382.9096249828581
+      },
+      {
+        "index": 10,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__search_maintenance_knowledge",
+            "input": {
+              "query": "RUL critical stop immediately priority",
+              "top_k": 3
+            },
+            "id": "toolu_01LwY8oZk1kKcguVwmdsVr4q",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"query\": \"RUL critical stop immediately priority\",\n  \"results\": [\n    {\n      \"doc_id\": \"KB-RUL\",\n      \"title\": \"How to read the remaining-useful-life (RUL) estimate\",\n      \"component\": null,\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"The RUL model reads 4-hour operating summaries and estimates hours until functional failure plus the most likely failing component. Estimates are capped at 150 h: a value at the cap means 'no failure expected within 150 h', not an exact number. Status: critical below 24 h, warning below 72 h, otherwise healthy. At least 4 summaries (16 operating hours) are required. Typical error is about 9 h in the last 30 h before failure.\",\n      \"primary_sensor\": null,\n      \"typical_progression\": \"Early in a fault the damage is not yet visible in the sensors, so the model may still report the cap.\",\n      \"recommended_actions\": [\n        \"Critical: stop the machine and repair. Warning: schedule maintenance in the next planned window.\",\n        \"Do not treat the RUL as exact; it was validated on simulated data only.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-BEARING\",\n      \"title\": \"Bearing wear (drivetrain / chassis bearings)\",\n      \"component\": \"bearing\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Vibration above the level expected for the same speed and load, growing with rpm. Temperature may rise slightly late in the failure.\",\n      \"primary_sensor\": \"vibration\",\n      \"typical_progression\": \"Detectable roughly 50-70 operating hours before functional failure in the simulated fleet; growth accelerates near the end.\",\n      \"recommended_actions\": [\n        \"Check lubrication and grease the affected bearing housings.\",\n        \"Inspect for play and noise; plan bearing replacement at the next stop if vibration keeps rising.\",\n        \"If the RUL estimate is below 24 h, remove the machine from production and replace the bearing.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-WINDING\",\n      \"title\": \"Overcurrent: drive-motor winding stress\",\n      \"component\": \"motor_winding\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Drive-motor current above the level expected for the same load; insulation weakening.\",\n      \"primary_sensor\": \"current\",\n      \"typical_progression\": \"Current excess rises; late stages risk an electrical trip.\",\n      \"recommended_actions\": [\n        \"Measure winding insulation resistance at the next stop.\",\n        \"Check motor cooling and electrical connections.\",\n        \"If the RUL estimate is below 24 h, stop the machine: a winding failure can damage the inverter.\"\n      ]\n    }\n  ],\n  \"count\": 3\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 3,
+        "duration_ms": 300.55137499584816
+      },
+      {
+        "index": 11,
+        "text": "",
+        "tool_calls": [],
+        "input_tokens": 4,
+        "output_tokens": 3,
+        "duration_ms": 1469.3300000217278
+      },
+      {
+        "index": 12,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__create_work_order",
+            "input": {
+              "asset_id": "TH551i_002",
+              "component": "motor_winding",
+              "priority": "urgent",
+              "work_type": "corrective",
+              "description": "Remove TH551i_002 from service immediately. Critical anomaly EV-0001 (score 0.98, ongoing since 2026-11-14): drive-motor current 287.9 A vs ~201.8 A expected (+59 sigma), temperature +4.9 sigma. RUL model estimates 12.1 operating hours to failure (critical, below 24 h), motor_winding probability 0.998. Measure winding insulation resistance, check motor cooling and electrical connections, and repair or replace the motor winding before returning to service. A winding failure risks inverter damage."
+            },
+            "id": "toolu_012DhAWFDb8tToaKXXhu2ugU",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"created\": {\n    \"work_order_id\": \"WO-2026-1006\",\n    \"asset_id\": \"TH551i_002\",\n    \"type\": \"corrective\",\n    \"description\": \"Remove TH551i_002 from service immediately. Critical anomaly EV-0001 (score 0.98, ongoing since 2026-11-14): drive-motor current 287.9 A vs ~201.8 A expected (+59 sigma), temperature +4.9 sigma. RUL model estimates 12.1 operating hours to failure (critical, below 24 h), motor_winding probability 0.998. Measure winding insulation resistance, check motor cooling and electrical connections, and repair or replace the motor winding before returning to service. A winding failure risks inverter damage.\",\n    \"component\": \"motor_winding\",\n    \"priority\": \"urgent\",\n    \"status\": \"open\",\n    \"created\": \"2026-11-20T06:00:00Z\",\n    \"closed\": null\n  }\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 3,
+        "duration_ms": 1741.9967909809202
+      },
+      {
+        "index": 13,
+        "text": "{\"recommended_action\": \"stop_immediately\", \"work_order_created\": true, \"priority\": \"urgent\", \"component\": \"motor_winding\"}",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 47,
+        "duration_ms": 817.6839590014424
+      }
+    ],
+    "started_at": "2026-11-29T09:55:13.722006+00:00"
+  }
+}

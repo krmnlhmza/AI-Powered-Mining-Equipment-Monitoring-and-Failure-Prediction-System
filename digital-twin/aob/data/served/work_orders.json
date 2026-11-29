@@ -1,0 +1,57 @@
+[
+ {
+  "work_order_id": "WO-2026-0412",
+  "asset_id": "LH517i_001",
+  "type": "preventive",
+  "description": "500 h scheduled service: oil, filters, greasing",
+  "component": null,
+  "priority": "low",
+  "status": "completed",
+  "created": "2026-10-28T07:00:00Z",
+  "closed": "2026-10-28T15:30:00Z"
+ },
+ {
+  "work_order_id": "WO-2026-0431",
+  "asset_id": "LH517i_002",
+  "type": "preventive",
+  "description": "Tyre inspection and pressure check",
+  "component": null,
+  "priority": "low",
+  "status": "completed",
+  "created": "2026-11-03T06:00:00Z",
+  "closed": "2026-11-03T09:00:00Z"
+ },
+ {
+  "work_order_id": "WO-2026-0440",
+  "asset_id": "TH551i_002",
+  "type": "corrective",
+  "description": "Replace damaged cable gland on drive-motor junction box",
+  "component": "motor_winding",
+  "priority": "medium",
+  "status": "completed",
+  "created": "2026-11-05T10:00:00Z",
+  "closed": "2026-11-05T13:00:00Z"
+ },
+ {
+  "work_order_id": "WO-2026-0452",
+  "asset_id": "TH551i_001",
+  "type": "preventive",
+  "description": "Brake pad wear check",
+  "component": "brake",
+  "priority": "low",
+  "status": "open",
+  "created": "2026-11-18T08:00:00Z",
+  "closed": null
+ },
+ {
+  "work_order_id": "WO-2026-0455",
+  "asset_id": "LH517i_003",
+  "type": "inspection",
+  "description": "Operator reported slow bucket response",
+  "component": "hydraulic_pump",
+  "priority": "medium",
+  "status": "open",
+  "created": "2026-11-19T14:00:00Z",
+  "closed": null
+ }
+]

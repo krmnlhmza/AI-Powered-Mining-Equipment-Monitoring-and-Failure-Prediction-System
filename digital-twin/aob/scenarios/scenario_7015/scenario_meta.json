@@ -1,0 +1,12 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "decision",
+ "tests": "conflicting signals: RUL warning without an anomaly \u2192 planned maintenance",
+ "tools": [
+  "get_rul_prediction",
+  "get_anomaly_status",
+  "search_maintenance_knowledge"
+ ],
+ "server": "mining"
+}

@@ -1,0 +1,10 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "boundary",
+ "tests": "requested period is before the data starts",
+ "tools": [
+  "get_sensor_data"
+ ],
+ "server": "mining"
+}

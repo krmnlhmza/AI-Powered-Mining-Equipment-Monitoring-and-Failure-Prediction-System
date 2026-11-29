@@ -1,0 +1,7 @@
+{
+ "dataset_version": "mining-frozen-v1",
+ "current_time": "2026-11-20T06:00:00Z",
+ "site": "Underground Mine A (simulated)",
+ "reading_interval_operating_hours": 0.5,
+ "note": "Physics-based simulation of mining equipment, not field data."
+}

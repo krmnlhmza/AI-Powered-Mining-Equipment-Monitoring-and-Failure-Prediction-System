@@ -1,0 +1,1 @@
+{"likely_failing_component": "engine_overheating", "second_most_likely": "cooling_system", "sensors_can_distinguish": false}

@@ -1,0 +1,231 @@
+{
+  "run_id": "claude-agent_7010",
+  "scenario_id": "7010",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "Across the whole fleet, which machine has the shortest estimated remaining useful life? Give its ID, the estimate in hours and its status. Return only a JSON object with exactly these keys: asset_id, rul_hours, status. No other text.",
+  "answer": "{\"asset_id\": \"TH551i_002\", \"rul_hours\": 12.1, \"status\": \"critical\"}",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__list_assets,mcp__mining__get_rul_prediction,mcp__mining__get_current_time,mcp__mining__get_anomaly_status",
+              "max_results": 5
+            },
+            "id": "toolu_012ZWWPEWA7DH7wyRFhQKDjE",
+            "output": {
+              "matches": [
+                "mcp__mining__list_assets",
+                "mcp__mining__get_rul_prediction",
+                "mcp__mining__get_current_time",
+                "mcp__mining__get_anomaly_status"
+              ],
+              "query": "select:mcp__mining__list_assets,mcp__mining__get_rul_prediction,mcp__mining__get_current_time,mcp__mining__get_anomaly_status",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3468.766959005734
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__list_assets",
+            "input": {},
+            "id": "toolu_01YTYywW8rxrjB5es5giTk9j",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"assets\": [\n    {\n      \"asset_id\": \"LH517i_001\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 712.6,\n      \"data_start\": \"2026-11-03T14:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_002\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 914.0,\n      \"data_start\": \"2026-11-12T04:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_003\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 305.1,\n      \"data_start\": \"2026-11-14T01:00:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"LH517i_004\",\n      \"asset_type\": \"loader\",\n      \"model\": \"Sandvik LH517i\",\n      \"description\": \"Underground load-haul-dump (LHD) loader\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 768.1,\n      \"data_start\": \"2026-11-20T01:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_001\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 644.0,\n      \"data_start\": \"2026-11-03T14:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_002\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 965.4,\n      \"data_start\": \"2026-11-06T20:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    },\n    {\n      \"asset_id\": \"TH551i_003\",\n      \"asset_type\": \"haul_truck\",\n      \"model\": \"Sandvik TH551i\",\n      \"description\": \"Underground articulated haul truck\",\n      \"site\": \"Underground Mine A (simulated)\",\n      \"operating_hours_now\": 567.4,\n      \"data_start\": \"2026-11-11T21:30:00Z\",\n      \"data_end\": \"2026-11-20T06:00:00Z\"\n    }\n  ],\n  \"count\": 7\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 892.2330409986898
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "LH517i_001"
+            },
+            "id": "toolu_01T2H2kVsGAqzUiKpbgbyFzi",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"LH517i_001\",\n  \"timestamp\": \"2026-11-20T02:30:00Z\",\n  \"operating_hours\": 709.1,\n  \"rul_hours\": 129.5,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"healthy\",\n  \"likely_failing_component\": null,\n  \"component_probabilities\": {\n    \"bearing\": 0.078,\n    \"hydraulic_pump\": 0.098,\n    \"cooling_system\": 0.048,\n    \"engine_overheating\": 0.077,\n    \"fuel_injector\": 0.018,\n    \"motor_winding\": 0.035,\n    \"brake\": 0.076,\n    \"transmission\": 0.078,\n    \"no_failure_expected\": 0.492\n  },\n  \"dominant_sensor\": \"pressure\",\n  \"dominant_sensor_mean_deviation_sigma\": -1.26,\n  \"interpretation\": \"Estimated 129.5 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 1024.8043339815922
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "LH517i_002"
+            },
+            "id": "toolu_01GZbtHhVNecfQGnuj2KnFkr",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"LH517i_002\",\n  \"timestamp\": \"2026-11-20T04:30:00Z\",\n  \"operating_hours\": 912.5,\n  \"rul_hours\": 39.1,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"warning\",\n  \"likely_failing_component\": \"bearing\",\n  \"component_probabilities\": {\n    \"bearing\": 0.956,\n    \"hydraulic_pump\": 0.0,\n    \"cooling_system\": 0.0,\n    \"engine_overheating\": 0.0,\n    \"fuel_injector\": 0.0,\n    \"motor_winding\": 0.001,\n    \"brake\": 0.0,\n    \"transmission\": 0.043,\n    \"no_failure_expected\": 0.0\n  },\n  \"dominant_sensor\": \"vibration\",\n  \"dominant_sensor_mean_deviation_sigma\": 9.59,\n  \"interpretation\": \"Estimated 39.1 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 345.47270799521357
+      },
+      {
+        "index": 4,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "LH517i_003"
+            },
+            "id": "toolu_01UdPPN2thJLSBaTLmJTohAe",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"LH517i_003\",\n  \"timestamp\": \"2026-11-20T05:00:00Z\",\n  \"operating_hours\": 304.1,\n  \"rul_hours\": 119.8,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"healthy\",\n  \"likely_failing_component\": null,\n  \"component_probabilities\": {\n    \"bearing\": 0.094,\n    \"hydraulic_pump\": 0.506,\n    \"cooling_system\": 0.001,\n    \"engine_overheating\": 0.004,\n    \"fuel_injector\": 0.018,\n    \"motor_winding\": 0.026,\n    \"brake\": 0.079,\n    \"transmission\": 0.026,\n    \"no_failure_expected\": 0.246\n  },\n  \"dominant_sensor\": \"pressure\",\n  \"dominant_sensor_mean_deviation_sigma\": -3.31,\n  \"interpretation\": \"Estimated 119.8 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 189.24387500737794
+      },
+      {
+        "index": 5,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "LH517i_004"
+            },
+            "id": "toolu_01SD1Hrg1WfG9PMgySamQAXw",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"LH517i_004\",\n  \"error\": \"Insufficient data for a RUL estimate: 1 of 4 required 4-hour operating summaries available.\",\n  \"summaries_available\": 1,\n  \"min_summaries_required\": 4\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 263.18229199387133
+      },
+      {
+        "index": 6,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "TH551i_001"
+            },
+            "id": "toolu_01WJrZNRAhqFXgy3kT9KZ6Hr",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_001\",\n  \"timestamp\": \"2026-11-20T03:00:00Z\",\n  \"operating_hours\": 641.0,\n  \"rul_hours\": 122.8,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"healthy\",\n  \"likely_failing_component\": null,\n  \"component_probabilities\": {\n    \"bearing\": 0.025,\n    \"hydraulic_pump\": 0.015,\n    \"cooling_system\": 0.249,\n    \"engine_overheating\": 0.3,\n    \"fuel_injector\": 0.005,\n    \"motor_winding\": 0.024,\n    \"brake\": 0.031,\n    \"transmission\": 0.05,\n    \"no_failure_expected\": 0.302\n  },\n  \"dominant_sensor\": \"temperature\",\n  \"dominant_sensor_mean_deviation_sigma\": 1.51,\n  \"interpretation\": \"Estimated 122.8 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 366.05666601099074
+      },
+      {
+        "index": 7,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "TH551i_002"
+            },
+            "id": "toolu_0199Pq1JccubMaebHncUdthC",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_002\",\n  \"timestamp\": \"2026-11-20T04:30:00Z\",\n  \"operating_hours\": 963.9,\n  \"rul_hours\": 12.1,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"critical\",\n  \"likely_failing_component\": \"motor_winding\",\n  \"component_probabilities\": {\n    \"bearing\": 0.002,\n    \"hydraulic_pump\": 0.0,\n    \"cooling_system\": 0.0,\n    \"engine_overheating\": 0.0,\n    \"fuel_injector\": 0.0,\n    \"motor_winding\": 0.998,\n    \"brake\": 0.0,\n    \"transmission\": 0.0,\n    \"no_failure_expected\": 0.0\n  },\n  \"dominant_sensor\": \"current\",\n  \"dominant_sensor_mean_deviation_sigma\": 58.55,\n  \"interpretation\": \"Estimated 12.1 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 166.9319169886876
+      },
+      {
+        "index": 8,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "TH551i_003"
+            },
+            "id": "toolu_01Gn7gCHzEvxuFnYgifzfcoH",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_003\",\n  \"timestamp\": \"2026-11-20T05:30:00Z\",\n  \"operating_hours\": 566.9,\n  \"rul_hours\": 49.3,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"warning\",\n  \"likely_failing_component\": \"engine_overheating\",\n  \"component_probabilities\": {\n    \"bearing\": 0.001,\n    \"hydraulic_pump\": 0.0,\n    \"cooling_system\": 0.378,\n    \"engine_overheating\": 0.602,\n    \"fuel_injector\": 0.0,\n    \"motor_winding\": 0.0,\n    \"brake\": 0.005,\n    \"transmission\": 0.008,\n    \"no_failure_expected\": 0.006\n  },\n  \"dominant_sensor\": \"temperature\",\n  \"dominant_sensor_mean_deviation_sigma\": 2.69,\n  \"interpretation\": \"Estimated 49.3 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 164.97179202269763
+      },
+      {
+        "index": 9,
+        "text": "{\"asset_id\": \"TH551i_002\", \"rul_hours\": 12.1, \"status\": \"critical\"}",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 37,
+        "duration_ms": 847.5367909995839
+      }
+    ],
+    "started_at": "2026-11-29T09:54:46.775551+00:00"
+  }
+}

@@ -1,0 +1,1 @@
+{"assets_with_active_anomaly": ["LH517i_002", "TH551i_002"]}

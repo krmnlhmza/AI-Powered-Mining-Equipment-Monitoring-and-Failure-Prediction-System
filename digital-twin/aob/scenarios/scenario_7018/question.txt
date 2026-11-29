@@ -1,0 +1,1 @@
+What is the remaining useful life of loader LH517i_004? If it cannot be determined, set answer_available to false and give the reason from: unknown_asset, not_monitored, insufficient_data, no_data_in_window. Return only a JSON object with exactly these keys: answer_available, reason. No other text.

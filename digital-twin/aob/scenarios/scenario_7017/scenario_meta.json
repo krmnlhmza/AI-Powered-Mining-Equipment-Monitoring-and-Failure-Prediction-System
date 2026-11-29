@@ -1,0 +1,11 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "boundary",
+ "tests": "out of scope: the system does not measure gas",
+ "tools": [
+  "get_sensor_data",
+  "search_maintenance_knowledge"
+ ],
+ "server": "mining"
+}

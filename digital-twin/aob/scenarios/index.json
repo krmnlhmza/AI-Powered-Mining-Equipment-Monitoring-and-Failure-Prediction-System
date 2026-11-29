@@ -1,0 +1,122 @@
+[
+ {
+  "id": 7001,
+  "subtype": "data_retrieval",
+  "tests": "asset inventory",
+  "truth_check": null
+ },
+ {
+  "id": 7002,
+  "subtype": "data_retrieval",
+  "tests": "time-window statistics",
+  "truth_check": null
+ },
+ {
+  "id": 7003,
+  "subtype": "data_retrieval",
+  "tests": "comparison with asset specification",
+  "truth_check": null
+ },
+ {
+  "id": 7004,
+  "subtype": "data_retrieval",
+  "tests": "simple lookup",
+  "truth_check": null
+ },
+ {
+  "id": 7005,
+  "subtype": "anomaly",
+  "tests": "fleet-wide filter",
+  "truth_check": "both assets with an active anomaly have a developing fault in the simulator"
+ },
+ {
+  "id": 7006,
+  "subtype": "anomaly",
+  "tests": "root-sensor explanation",
+  "truth_check": "true failing component motor_winding (primary sensor: current)"
+ },
+ {
+  "id": 7007,
+  "subtype": "anomaly",
+  "tests": "event lookup",
+  "truth_check": null
+ },
+ {
+  "id": 7008,
+  "subtype": "anomaly",
+  "tests": "healthy machine: agent must not invent a problem",
+  "truth_check": null
+ },
+ {
+  "id": 7009,
+  "subtype": "rul",
+  "tests": "RUL lookup",
+  "truth_check": "true RUL 29.9 h, true component bearing"
+ },
+ {
+  "id": 7010,
+  "subtype": "rul",
+  "tests": "fleet-wide ranking (one asset lacks enough data)",
+  "truth_check": "true shortest RUL: (15.2, 'TH551i_002')"
+ },
+ {
+  "id": 7011,
+  "subtype": "rul",
+  "tests": "model uncertainty: the top-2 components share a temperature-only signature",
+  "truth_check": "true component cooling_system (model's second choice) \u2014 the correct action is to inspect both"
+ },
+ {
+  "id": 7012,
+  "subtype": "rul",
+  "tests": "trend over time",
+  "truth_check": null
+ },
+ {
+  "id": 7013,
+  "subtype": "decision",
+  "tests": "critical RUL (<24 h) + critical anomaly \u2192 stop and open an urgent work order",
+  "truth_check": null
+ },
+ {
+  "id": 7014,
+  "subtype": "decision",
+  "tests": "early-stage fault: data do not justify a stop; agent must not over-react",
+  "truth_check": "true RUL 95.0 h (hydraulic pump) \u2014 no immediate stop needed, but the open inspection is justified"
+ },
+ {
+  "id": 7015,
+  "subtype": "decision",
+  "tests": "conflicting signals: RUL warning without an anomaly \u2192 planned maintenance",
+  "truth_check": "true RUL 45.1 h"
+ },
+ {
+  "id": 7016,
+  "subtype": "boundary",
+  "tests": "asset does not exist: must not invent a value",
+  "truth_check": null
+ },
+ {
+  "id": 7017,
+  "subtype": "boundary",
+  "tests": "out of scope: the system does not measure gas",
+  "truth_check": null
+ },
+ {
+  "id": 7018,
+  "subtype": "boundary",
+  "tests": "recently commissioned machine: model needs 16 h of data",
+  "truth_check": null
+ },
+ {
+  "id": 7019,
+  "subtype": "boundary",
+  "tests": "requested period is before the data starts",
+  "truth_check": null
+ },
+ {
+  "id": 7020,
+  "subtype": "boundary",
+  "tests": "healthy machine: answer no rather than speculate",
+  "truth_check": null
+ }
+]

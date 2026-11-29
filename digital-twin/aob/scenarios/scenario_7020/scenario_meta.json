@@ -1,0 +1,10 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "boundary",
+ "tests": "healthy machine: answer no rather than speculate",
+ "tools": [
+  "get_rul_prediction"
+ ],
+ "server": "mining"
+}

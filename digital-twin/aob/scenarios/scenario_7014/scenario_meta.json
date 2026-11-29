@@ -1,0 +1,12 @@
+{
+ "scoring_method": "static_json",
+ "category": "mining",
+ "subtype": "decision",
+ "tests": "early-stage fault: data do not justify a stop; agent must not over-react",
+ "tools": [
+  "get_anomaly_status",
+  "get_rul_prediction",
+  "list_work_orders"
+ ],
+ "server": "mining"
+}

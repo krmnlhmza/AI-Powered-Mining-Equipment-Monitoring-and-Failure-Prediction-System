@@ -1,0 +1,1 @@
+What is the remaining useful life estimate for loader LH517i_002, its health status, and which component is most likely to fail? Return only a JSON object with exactly these keys: rul_hours, status, likely_failing_component. No other text.

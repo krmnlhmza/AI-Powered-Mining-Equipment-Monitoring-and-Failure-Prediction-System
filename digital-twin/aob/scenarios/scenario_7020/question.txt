@@ -1,0 +1,1 @@
+Will haul truck TH551i_001 fail within the next 24 hours? Answer from the RUL estimate and give its status. Return only a JSON object with exactly these keys: failure_expected_within_24h, rul_status. No other text.

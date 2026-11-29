@@ -1,0 +1,54 @@
+[
+ {
+  "event_id": "EV-0001",
+  "asset_id": "TH551i_002",
+  "start_time": "2026-11-14T09:00:00Z",
+  "end_time": null,
+  "status": "ongoing",
+  "duration_hours": 141.5,
+  "peak_anomaly_score": 0.98,
+  "peak_time": "2026-11-19T18:30:00Z",
+  "severity": "critical",
+  "top_deviations": [
+   {
+    "sensor": "current",
+    "observed": 287.93,
+    "expected": 201.84,
+    "unit": "A",
+    "deviation_sigma": 59.4,
+    "direction": "above"
+   },
+   {
+    "sensor": "temperature",
+    "observed": 88.89,
+    "expected": 84.57,
+    "unit": "degC",
+    "deviation_sigma": 4.9,
+    "direction": "above"
+   }
+  ],
+  "description": "Anomaly on TH551i_002: current above expected (287.93 A, expected ~201.84 under the same operating conditions, +59.4 sigma); temperature above expected (88.89 degC, expected ~84.57 under the same operating conditions, +4.9 sigma); peak score 0.980."
+ },
+ {
+  "event_id": "EV-0002",
+  "asset_id": "LH517i_002",
+  "start_time": "2026-11-19T18:00:00Z",
+  "end_time": null,
+  "status": "ongoing",
+  "duration_hours": 12.5,
+  "peak_anomaly_score": 0.687,
+  "peak_time": "2026-11-20T06:00:00Z",
+  "severity": "warning",
+  "top_deviations": [
+   {
+    "sensor": "vibration",
+    "observed": 3.12,
+    "expected": 1.47,
+    "unit": "mm/s RMS",
+    "deviation_sigma": 10.1,
+    "direction": "above"
+   }
+  ],
+  "description": "Anomaly on LH517i_002: vibration above expected (3.12 mm/s RMS, expected ~1.47 under the same operating conditions, +10.1 sigma); peak score 0.687."
+ }
+]

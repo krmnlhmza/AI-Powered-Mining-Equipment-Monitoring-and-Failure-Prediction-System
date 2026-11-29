@@ -1,0 +1,92 @@
+{
+  "run_id": "claude-agent_7004",
+  "scenario_id": "7004",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "How many operating hours does haul truck TH551i_001 have on its hour meter right now? Return only a JSON object with exactly these keys: operating_hours. No other text.",
+  "answer": "{\"operating_hours\": 644.0}",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__get_asset_details,mcp__mining__get_current_time,mcp__mining__list_assets",
+              "max_results": 5
+            },
+            "id": "toolu_01NS8wiAEKNuiacQUXHRZ7TQ",
+            "output": {
+              "matches": [
+                "mcp__mining__get_asset_details",
+                "mcp__mining__get_current_time",
+                "mcp__mining__list_assets"
+              ],
+              "query": "select:mcp__mining__get_asset_details,mcp__mining__get_current_time,mcp__mining__list_assets",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3463.2739999797195
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_asset_details",
+            "input": {
+              "asset_id": "TH551i_001"
+            },
+            "id": "toolu_01HHKwCMpE7iGJ5KAuLMboYh",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_001\",\n  \"asset_type\": \"haul_truck\",\n  \"model\": \"Sandvik TH551i\",\n  \"description\": \"Underground articulated haul truck\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"operating_hours_now\": 644.0,\n  \"data_start\": \"2026-11-03T14:30:00Z\",\n  \"data_end\": \"2026-11-20T06:00:00Z\",\n  \"sensors\": [\n    {\n      \"name\": \"temperature\",\n      \"unit\": \"degC\",\n      \"normal_range\": [\n        75,\n        92\n      ]\n    },\n    {\n      \"name\": \"vibration\",\n      \"unit\": \"mm/s RMS\",\n      \"normal_range\": [\n        1.0,\n        5.0\n      ]\n    },\n    {\n      \"name\": \"pressure\",\n      \"unit\": \"bar\",\n      \"normal_range\": [\n        200,\n        250\n      ]\n    },\n    {\n      \"name\": \"current\",\n      \"unit\": \"A\",\n      \"normal_range\": [\n        180,\n        220\n      ]\n    },\n    {\n      \"name\": \"speed\",\n      \"unit\": \"km/h\",\n      \"normal_range\": [\n        2.0,\n        30.0\n      ]\n    },\n    {\n      \"name\": \"rpm\",\n      \"unit\": \"rpm\",\n      \"normal_range\": [\n        800,\n        2100\n      ]\n    },\n    {\n      \"name\": \"torque\",\n      \"unit\": \"Nm\",\n      \"normal_range\": [\n        400,\n        2600\n      ]\n    },\n    {\n      \"name\": \"fuel\",\n      \"unit\": \"L/h\",\n      \"normal_range\": [\n        10,\n        62\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 32,
+        "duration_ms": 1461.4662920066621
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_current_time",
+            "input": {},
+            "id": "toolu_01MqkNikf6S4hztVSHBrphki",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"current_time\": \"2026-11-20T06:00:00Z\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"dataset\": \"mining-frozen-v1\",\n  \"note\": \"Physics-based simulation of mining equipment, not field data.\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 32,
+        "duration_ms": 52.125707996310666
+      },
+      {
+        "index": 3,
+        "text": "{\"operating_hours\": 644.0}",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 15,
+        "duration_ms": 676.2346250179689
+      }
+    ],
+    "started_at": "2026-11-29T09:53:59.431474+00:00"
+  }
+}

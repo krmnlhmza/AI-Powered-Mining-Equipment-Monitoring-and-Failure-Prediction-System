@@ -1,0 +1,119 @@
+{
+  "run_id": "claude-agent_7011",
+  "scenario_id": "7011",
+  "runner": "claude-agent",
+  "model": "claude-sonnet-5-5",
+  "question": "For haul truck TH551i_003, which component does the RUL model consider most likely to fail, which is second most likely, and according to the maintenance knowledge base can the machine's current sensors reliably tell these two failure modes apart? Return only a JSON object with exactly these keys: likely_failing_component, second_most_likely, sensors_can_distinguish. No other text.",
+  "answer": "```json\n{\"likely_failing_component\": \"engine_overheating\", \"second_most_likely\": \"cooling_system\", \"sensors_can_distinguish\": false}\n```",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "ToolSearch",
+            "input": {
+              "query": "select:mcp__mining__get_rul_prediction,mcp__mining__search_maintenance_knowledge,mcp__mining__get_asset_details,mcp__mining__get_anomaly_status",
+              "max_results": 5
+            },
+            "id": "toolu_0115ErwwzSFWgBmBKyxUZRE5",
+            "output": {
+              "matches": [
+                "mcp__mining__get_rul_prediction",
+                "mcp__mining__search_maintenance_knowledge",
+                "mcp__mining__get_asset_details",
+                "mcp__mining__get_anomaly_status"
+              ],
+              "query": "select:mcp__mining__get_rul_prediction,mcp__mining__search_maintenance_knowledge,mcp__mining__get_asset_details,mcp__mining__get_anomaly_status",
+              "total_deferred_tools": 37
+            },
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 24,
+        "duration_ms": 3572.8465410065837
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_rul_prediction",
+            "input": {
+              "asset_id": "TH551i_003"
+            },
+            "id": "toolu_01TNXVC1cfnBwx7bRucMFqxx",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_003\",\n  \"timestamp\": \"2026-11-20T05:30:00Z\",\n  \"operating_hours\": 566.9,\n  \"rul_hours\": 49.3,\n  \"rul_at_upper_bound\": false,\n  \"rul_upper_bound_hours\": 150.0,\n  \"status\": \"warning\",\n  \"likely_failing_component\": \"engine_overheating\",\n  \"component_probabilities\": {\n    \"bearing\": 0.001,\n    \"hydraulic_pump\": 0.0,\n    \"cooling_system\": 0.378,\n    \"engine_overheating\": 0.602,\n    \"fuel_injector\": 0.0,\n    \"motor_winding\": 0.0,\n    \"brake\": 0.005,\n    \"transmission\": 0.008,\n    \"no_failure_expected\": 0.006\n  },\n  \"dominant_sensor\": \"temperature\",\n  \"dominant_sensor_mean_deviation_sigma\": 2.69,\n  \"interpretation\": \"Estimated 49.3 operating hours to functional failure.\",\n  \"model\": \"LSTM over 4-hour operating summaries (validated on simulated data only)\"\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 32,
+        "duration_ms": 1304.0056669851765
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__get_asset_details",
+            "input": {
+              "asset_id": "TH551i_003"
+            },
+            "id": "toolu_011kpKbV4yf7jzxnyXhZ372C",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"asset_id\": \"TH551i_003\",\n  \"asset_type\": \"haul_truck\",\n  \"model\": \"Sandvik TH551i\",\n  \"description\": \"Underground articulated haul truck\",\n  \"site\": \"Underground Mine A (simulated)\",\n  \"operating_hours_now\": 567.4,\n  \"data_start\": \"2026-11-11T21:30:00Z\",\n  \"data_end\": \"2026-11-20T06:00:00Z\",\n  \"sensors\": [\n    {\n      \"name\": \"temperature\",\n      \"unit\": \"degC\",\n      \"normal_range\": [\n        75,\n        92\n      ]\n    },\n    {\n      \"name\": \"vibration\",\n      \"unit\": \"mm/s RMS\",\n      \"normal_range\": [\n        1.0,\n        5.0\n      ]\n    },\n    {\n      \"name\": \"pressure\",\n      \"unit\": \"bar\",\n      \"normal_range\": [\n        200,\n        250\n      ]\n    },\n    {\n      \"name\": \"current\",\n      \"unit\": \"A\",\n      \"normal_range\": [\n        180,\n        220\n      ]\n    },\n    {\n      \"name\": \"speed\",\n      \"unit\": \"km/h\",\n      \"normal_range\": [\n        2.0,\n        30.0\n      ]\n    },\n    {\n      \"name\": \"rpm\",\n      \"unit\": \"rpm\",\n      \"normal_range\": [\n        800,\n        2100\n      ]\n    },\n    {\n      \"name\": \"torque\",\n      \"unit\": \"Nm\",\n      \"normal_range\": [\n        400,\n        2600\n      ]\n    },\n    {\n      \"name\": \"fuel\",\n      \"unit\": \"L/h\",\n      \"normal_range\": [\n        10,\n        62\n      ]\n    }\n  ]\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 4,
+        "output_tokens": 32,
+        "duration_ms": 153.3920830115676
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "mcp__mining__search_maintenance_knowledge",
+            "input": {
+              "query": "engine overheating vs cooling system distinguish sensors",
+              "top_k": 5
+            },
+            "id": "toolu_01GKfAhzoxet2bLCXpEzSJZX",
+            "output": [
+              {
+                "type": "text",
+                "text": "{\n  \"query\": \"engine overheating vs cooling system distinguish sensors\",\n  \"results\": [\n    {\n      \"doc_id\": \"KB-COOLING\",\n      \"title\": \"Cooling system failure (radiator, fan, coolant)\",\n      \"component\": \"cooling_system\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Engine temperature above the level expected from the recent load history. With the available sensors this signature is almost identical to engine overheating.\",\n      \"primary_sensor\": \"temperature\",\n      \"typical_progression\": \"Temperature excess grows over tens of operating hours.\",\n      \"recommended_actions\": [\n        \"Inspect radiator for blockage (dust is common underground), check fan operation and coolant level.\",\n        \"Cannot be reliably separated from engine overheating with current sensors: inspect both.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-ENGHEAT\",\n      \"title\": \"Engine overheating (internal friction / lubrication)\",\n      \"component\": \"engine_overheating\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"More heat for the same fuel and load; engine runs hotter than expected.\",\n      \"primary_sensor\": \"temperature\",\n      \"typical_progression\": \"Similar to cooling failure; distinguishing the two needs coolant inlet/outlet temperature or fan speed, which this fleet does not measure.\",\n      \"recommended_actions\": [\n        \"Check engine oil level and quality; look for signs of internal friction.\",\n        \"Inspect the cooling system as well, since the symptoms overlap.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-BRAKE\",\n      \"title\": \"Brake drag / brake overheating\",\n      \"component\": \"brake\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Low speed with high torque and rising temperature; vibration increases quickly. Safety-relevant.\",\n      \"primary_sensor\": \"temperature\",\n      \"typical_progression\": \"Fast once started.\",\n      \"recommended_actions\": [\n        \"Inspect brake pads, calipers and the brake release system.\",\n        \"Treat as a safety issue: do not run loaded on ramps until inspected.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-WINDING\",\n      \"title\": \"Overcurrent: drive-motor winding stress\",\n      \"component\": \"motor_winding\",\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"Drive-motor current above the level expected for the same load; insulation weakening.\",\n      \"primary_sensor\": \"current\",\n      \"typical_progression\": \"Current excess rises; late stages risk an electrical trip.\",\n      \"recommended_actions\": [\n        \"Measure winding insulation resistance at the next stop.\",\n        \"Check motor cooling and electrical connections.\",\n        \"If the RUL estimate is below 24 h, stop the machine: a winding failure can damage the inverter.\"\n      ]\n    },\n    {\n      \"doc_id\": \"KB-ANOMALY\",\n      \"title\": \"How to read the anomaly score\",\n      \"component\": null,\n      \"applies_to\": [\n        \"loader\",\n        \"haul_truck\"\n      ],\n      \"symptoms\": \"The anomaly score (0-1) compares each sensor with what a healthy machine would measure under the same operating conditions. About 0.10 is typical for a healthy machine; 0.60 is exceeded by roughly one healthy reading in a thousand. An anomaly is declared after 3 consecutive readings at or above 0.60; 0.70 or more is critical.\",\n      \"primary_sensor\": null,\n      \"typical_progression\": \"Each anomaly event is reported once, when it starts.\",\n      \"recommended_actions\": [\n        \"Use the top deviating sensors to decide which subsystem to inspect.\",\n        \"Combine with the RUL estimate before deciding on maintenance.\"\n      ]\n    }\n  ],\n  \"count\": 5\n}"
+              }
+            ],
+            "duration_ms": null
+          }
+        ],
+        "input_tokens": 2,
+        "output_tokens": 32,
+        "duration_ms": 1292.8135419788305
+      },
+      {
+        "index": 4,
+        "text": "```json\n{\"likely_failing_component\": \"engine_overheating\", \"second_most_likely\": \"cooling_system\", \"sensors_can_distinguish\": false}\n```",
+        "tool_calls": [],
+        "input_tokens": 2,
+        "output_tokens": 54,
+        "duration_ms": 1316.21429201914
+      }
+    ],
+    "started_at": "2026-11-29T09:54:56.535068+00:00"
+  }
+}
