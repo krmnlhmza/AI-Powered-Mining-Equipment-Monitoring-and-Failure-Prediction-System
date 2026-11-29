@@ -128,6 +128,14 @@ IDs 7001–7020 are provisional; AOB maintainers may renumber them.
    ```python
    "mining": Path("/abs/path/to/digital-twin/aob/mining_server/main.py"),
    ```
+   Optionally, add right after the dict so the agent sees only the listed
+   servers (`run_aob.sh` sets `AOB_MCP_SERVERS=mining`):
+   ```python
+   import os as _os
+   if _os.environ.get("AOB_MCP_SERVERS"):
+       _keep = {s.strip() for s in _os.environ["AOB_MCP_SERVERS"].split(",")}
+       DEFAULT_SERVER_PATHS = {k: v for k, v in DEFAULT_SERVER_PATHS.items() if k in _keep}
+   ```
 3. Put the LLM key(s) in `AssetOpsBench/.env`. The keys are supplied by the team.
 4. Run and score:
    ```bash
@@ -137,9 +145,8 @@ IDs 7001–7020 are provisional; AOB maintainers may renumber them.
    Trajectories and reports go to `aob/runs/` (git-ignored).
 
 Notes:
-- The agent also sees AOB's own servers. They need CouchDB and fail
-  harmlessly if it is not running, because the mining scenarios do not use
-  them.
+- Without the filter the agent also sees AOB's own servers. They need
+  CouchDB; the mining scenarios do not use them.
 - A contribution PR to AOB would copy `mining_server/` to `src/servers/mining/`
   and add a `mining-mcp-server` entry point. It would also copy `data/served/`
   (set `MINING_DATA_DIR`) and the scenario folders.

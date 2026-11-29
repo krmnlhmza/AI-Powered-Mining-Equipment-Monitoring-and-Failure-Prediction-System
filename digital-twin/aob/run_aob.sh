@@ -50,6 +50,9 @@ else
 fi
 
 cd "$AOB"
+# Expose only the mining server, if the AOB checkout supports the filter
+# (see aob/README.md); otherwise the agent also sees AOB's CouchDB servers.
+export AOB_MCP_SERVERS="${AOB_MCP_SERVERS:-mining}"
 for id in "${IDS[@]}"; do
     q="$(cat "$SCEN/scenario_$id/question.txt")"
     echo "=== scenario $id ($AGENT, $MODEL)"
