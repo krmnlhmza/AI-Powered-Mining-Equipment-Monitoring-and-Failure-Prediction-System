@@ -31,3 +31,26 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+  # The MCP server runs inside AssetOpsBench's environment, not the app's:
+  # mcp needs pydantic>=2.11 while the app pins 2.10.3. The tool logic is
+  # stdlib-only, so this job installs just AOB's pinned mcp and pytest.
+  mcp-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: digital-twin
+    env:
+      REQUIRE_MCP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AssetOpsBench's MCP version
+        run: pip install "mcp==1.26.0" "pytest==8.3.4"
+
+      - name: Run MCP server tests
+        run: python -m pytest -q tests/test_aob.py -k mcp

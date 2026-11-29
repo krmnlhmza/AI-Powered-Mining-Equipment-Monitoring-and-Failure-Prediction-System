@@ -15,6 +15,14 @@ from aob.mining_server import tools as T
 TRUTH_KEYS = re.compile(r"true_|damage|wear|onset|seed|cut_index|^gas$|unit$", re.I)
 
 
+def _mcp_gerekli():
+    """CI'daki 'mcp-server' işi REQUIRE_MCP=1 verir: orada atlamak yerine başarısız olsun."""
+    if os.environ.get("REQUIRE_MCP") == "1":
+        import mcp  # noqa: F401
+    else:
+        pytest.importorskip("mcp")
+
+
 @pytest.fixture(autouse=True)
 def _temiz_is_emirleri():
     T._created_work_orders.clear()
@@ -168,7 +176,7 @@ def test_donmus_rul_modelden_yeniden_uretilir():
 
 
 def test_mcp_sunucusu_araclari_kaydeder():
-    pytest.importorskip("mcp")
+    _mcp_gerekli()
     import asyncio
     import importlib.util
     path = os.path.join(os.path.dirname(T.__file__), "main.py")
@@ -182,7 +190,7 @@ def test_mcp_sunucusu_araclari_kaydeder():
 def test_mcp_sunucusu_stdio_uzerinden_calisir():
     """Sunucuyu ayrı süreçte başlatıp gerçek MCP istemcisiyle konuşur (AOB ajanları gibi).
     `mcp` uygulama bağımlılığı değil (pydantic sürümü çakışır); yalnız kuruluysa koşar."""
-    pytest.importorskip("mcp")
+    _mcp_gerekli()
     import asyncio
     import sys
 
